@@ -1,0 +1,91 @@
+DROP TABLE IF EXISTS Printer;
+DROP TABLE IF EXISTS Laptop;
+DROP TABLE IF EXISTS PC;
+DROP TABLE IF EXISTS Product;
+
+CREATE TABLE Product (
+    id VARCHAR(50) PRIMARY KEY,
+    maker VARCHAR(50),
+    type VARCHAR(50)
+);
+
+INSERT INTO Product VALUES
+('1232', 'A', 'PC'),
+('1233', 'A', 'PC'),
+('1276', 'A', 'Printer'),
+('1298', 'A', 'Laptop'),
+('1401', 'A', 'Printer'),
+('1408', 'A', 'Printer'),
+('1752', 'A', 'Laptop'),
+('1121', 'B', 'PC'),
+('1750', 'B', 'Laptop'),
+('1321', 'C', 'Laptop'),
+('1288', 'D', 'Printer'),
+('1433', 'D', 'Printer'),
+('1260', 'E', 'PC'),
+('1434', 'E', 'Printer'),
+('2112', 'E', 'PC'),
+('2113', 'E', 'PC');
+
+
+CREATE TABLE PC (
+    id INT PRIMARY KEY,
+    product_id VARCHAR(50),
+    speed SMALLINT,
+    ram SMALLINT,
+    hd REAL,
+    cd VARCHAR(10),
+    price NUMERIC(10,2)
+);
+
+INSERT INTO PC VALUES
+(1, '1232', 500, 64, 5.0, '12x', 600),
+(10, '1260', 500, 32, 10.0, '12x', 350),
+(11, '1233', 900, 128, 40.0, '40x', 980),
+(12, '1233', 800, 128, 20.0, '50x', 970),
+(2, '1121', 750, 128, 14.0, '40x', 850),
+(3, '1233', 500, 64, 5.0, '12x', 600),
+(4, '1121', 600, 128, 14.0, '40x', 850),
+(5, '1121', 600, 128, 8.0, '40x', 850),
+(6, '1233', 750, 128, 20.0, '50x', 950),
+(7, '1232', 500, 32, 10.0, '12x', 400),
+(8, '1232', 450, 64, 8.0, '24x', 350),
+(9, '1232', 450, 32, 10.0, '24x', 350);
+
+
+CREATE TABLE Laptop (
+    id INT PRIMARY KEY,
+    product_id VARCHAR(50),
+    speed SMALLINT,
+    ram SMALLINT,
+    hd REAL,
+    price NUMERIC(10,2),
+    screen SMALLINT
+);
+
+INSERT INTO Laptop VALUES
+(1, '1298', 350, 32, 4.0, 700, 11),
+(2, '1321', 500, 64, 8.0, 970, 12),
+(3, '1750', 750, 128, 12.0, 1200, 14),
+(4, '1298', 600, 64, 10.0, 1050, 15),
+(5, '1752', 750, 128, 10.0, 1150, 14),
+(6, '1298', 450, 64, 10.0, 950, 12),
+(7, '1299', 650, 64, 12.0, 850, 13),
+(8, '1297', 850, 128, 10.0, 750, 14);
+
+
+CREATE TABLE Printer (
+    id INT PRIMARY KEY,
+    product_id VARCHAR(50),
+    color CHAR(1),
+    type VARCHAR(10),
+    price NUMERIC(10,2)
+);
+
+INSERT INTO Printer VALUES
+(1, '1276', 'n', 'Laser', 400),
+(2, '1433', 'y', 'Jet', 270),
+(3, '1434', 'y', 'Jet', 290),
+(4, '1401', 'n', 'Matrix', 150),
+(5, '1408', 'n', 'Matrix', 270),
+(6, '1288', 'n', 'Laser', 400);

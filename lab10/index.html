@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/foundation-sites@6.8.1/dist/css/foundation.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.13.8/css/dataTables.foundation.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.8.1/dist/js/foundation.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.foundation.min.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+</head>
+
+<body>
+
+<div class="grid-container"
+     ng-app="myApp"
+     ng-controller="customersCtrl">
+
+    <h1>Products</h1>
+
+    <table id="productsTable"
+       class="hover">
+
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Maker</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr ng-repeat="p in products">
+                <td>{{ p.id }}</td>
+                <td>{{ p.product__maker }}</td>
+                <td>{{ p.product__type }}</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+    var app = angular.module('myApp', []);
+
+    app.controller('customersCtrl',
+        function($scope, $http, $timeout) {
+
+            $http.get('/data').then(function(response) {
+
+                $scope.products = response.data.products;
+
+                $timeout(function() {
+                    $('#productsTable').DataTable();
+                }, 0);
+
+            });
+        }
+    );
+</script>
+
+</body>
+</html>
