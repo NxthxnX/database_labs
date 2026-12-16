@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Projector</title>
+
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1> </h1>
+
+        <ol class="breadcrumb">
+            <li class="active">Home</li>
+        </ol>
+
+        <h1>Projector</h1>
+
+        <div class="list-group">
+
+            <a href="/" class="list-group-item">
+                Home
+            </a>
+
+            <a href="/pc" class="list-group-item">
+                PC
+            </a>
+
+            <a href="/product" class="list-group-item">
+                Product
+            </a>
+
+            <a href="/laptop" class="list-group-item">
+                Laptop
+            </a>
+
+            <a href="/printer" class="list-group-item">
+                Printer
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>

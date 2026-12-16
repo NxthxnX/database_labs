@@ -1,0 +1,4 @@
+pyramid
+zope.interface
+pyramid_chameleon
+peewee

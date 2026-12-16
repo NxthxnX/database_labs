@@ -1,0 +1,15 @@
+Chameleon==4.6.1
+hupper==1.12.1
+legacy-cgi==2.6.4
+PasteDeploy==3.1.0
+peewee==4.5.3
+plaster==1.1.2
+plaster-pastedeploy==1.0.1
+pyramid==2.1
+pyramid_chameleon==0.3
+setuptools==81.0.0
+translationstring==1.4
+venusian==3.1.1
+WebOb==1.8.11
+zope.deprecation==6.1
+zope.interface==8.7
